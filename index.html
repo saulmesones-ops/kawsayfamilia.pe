@@ -479,6 +479,33 @@
         const volume = audioContext.createGain();
         const now = audioContext.currentTime;
 
+        <!-- Imagen principal -->
+<img src="imagenes/kawsay-1.png" alt="Bienvenida de Kawsay Familia">
+
+<!-- Galería: usa el número correspondiente para cada imagen -->
+<img src="imagenes/kawsay-1.png" alt="Bienvenida">
+<img src="imagenes/kawsay-2.png" alt="Crear cuenta">
+<img src="imagenes/kawsay-3.png" alt="Inicio">
+<img src="imagenes/kawsay-4.png" alt="Aprendemos en familia">
+<img src="imagenes/kawsay-5.png" alt="Comunidad familiar">
+<img src="imagenes/kawsay-6.png" alt="Asistente Kawsay">
+          const imageSources = [
+  'imagenes/kawsay-1.png',
+  'imagenes/kawsay-2.png',
+  'imagenes/kawsay-3.png',
+  'imagenes/kawsay-4.png',
+  'imagenes/kawsay-5.png',
+  'imagenes/kawsay-6.png'
+];  tu-proyecto/
+├── index.html
+└── imagenes/
+    ├── kawsay-1.png
+    ├── kawsay-2.png
+    ├── kawsay-3.png
+    ├── kawsay-4.png
+    ├── kawsay-5.png
+    └── kawsay-6.png
+
         oscillator.type = 'sine';
         oscillator.frequency.value = notes[Math.floor(beat / 4) % notes.length];
         volume.gain.setValueAtTime(0.035, now);
