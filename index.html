@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kawsay Familia — Prototipo Móvil Interactivo</title>
+    <title>Kawsay Familia — Plataforma Familiar Bilingüe (PC & Móvil)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <script>
-        /* Tailwind theme configuration for Kawsay Familia storybook aesthetic */
+        /* Configuración de paleta pastel y tipografía para Kawsay Familia */
         tailwind.config = {
             theme: {
                 extend: {
@@ -44,112 +44,63 @@
             margin: 0;
             padding: 0;
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(180deg, #ede4ff 0%, #fffaf2 52%, #e2f5dc 100%);
+            background: radial-gradient(circle at top left, #ede2ff 0%, #fffaf0 48%, #e2f5dc 100%);
             min-height: 100vh;
+            color: #3B1A63;
             overflow-x: hidden;
         }
         h1, h2, h3, h4, .font-display {
             font-family: 'Fredoka', sans-serif;
         }
 
-        /* Responsive full-screen on mobile, framed device on desktop */
-        .app-shell-wrapper {
+        /* Contenedor adaptable: ocupa toda la pantalla en PC y respeta móviles */
+        .app-shell {
             min-height: 100vh;
             width: 100%;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-        }
-        .device-frame {
-            width: 100vw;
-            min-height: 100vh;
-            background: #141418;
-            position: relative;
-            display: flex;
             flex-direction: column;
-            overflow: hidden;
+            position: relative;
         }
-        .device-notch {
-            display: none;
-        }
-        .device-screen {
+
+        .main-workspace {
             flex: 1;
             width: 100%;
-            min-height: 100vh;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            background: linear-gradient(180deg, #e7dcff 0%, #fffdf8 46%, #e5f6de 100%);
-        }
-
-        @media (min-width: 640px) {
-            .app-shell-wrapper {
-                padding: 16px;
-            }
-            .device-frame {
-                width: 412px;
-                min-height: 844px;
-                height: 844px;
-                max-height: 94vh;
-                border-radius: 46px;
-                padding: 11px;
-                box-shadow: 0 28px 65px rgba(59, 26, 99, 0.25), 0 0 0 2px #2b2b34;
-            }
-            .device-notch {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                position: absolute;
-                top: 11px;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 150px;
-                height: 26px;
-                background: #141418;
-                border-bottom-left-radius: 16px;
-                border-bottom-right-radius: 16px;
-                z-index: 50;
-            }
-            .device-notch::after {
-                content: '';
-                width: 44px;
-                height: 5px;
-                border-radius: 999px;
-                background: #2b2b36;
-            }
-            .device-screen {
-                min-height: 0;
-                height: 100%;
-                border-radius: 36px;
-            }
-        }
-
-        /* Active view container */
-        .screen-view {
-            display: none;
-            flex: 1;
-            flex-direction: column;
-            overflow-y: auto;
-            padding: 6px 14px 86px 14px;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 14px 86px 14px;
             position: relative;
             z-index: 10;
-            scrollbar-width: none;
-        }
-        .screen-view::-webkit-scrollbar {
-            display: none;
-        }
-        .screen-view.active {
             display: flex;
+            flex-direction: column;
         }
 
-        /* Yellow sparkle rays beside titles */
+        @media (min-width: 768px) {
+            .main-workspace {
+                padding: 20px 28px 44px 28px;
+            }
+        }
+
+        /* Vistas activas */
+        .screen-view {
+            display: none;
+            width: 100%;
+            animation: fadeInView 0.2s ease;
+        }
+        .screen-view.active {
+            display: block;
+        }
+
+        @keyframes fadeInView {
+            from { opacity: 0.35; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Rayos suaves alrededor de títulos */
         .title-rays {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
         }
         .rays-col {
             display: flex;
@@ -158,61 +109,64 @@
         }
         .rays-col span {
             display: block;
-            width: 11px;
+            width: 12px;
             height: 3.5px;
             border-radius: 999px;
             background: #F7C93E;
         }
-        .rays-left {
-            transform: rotate(-18deg);
-        }
-        .rays-right {
-            transform: rotate(18deg);
-        }
+        .rays-left { transform: rotate(-18deg); }
+        .rays-right { transform: rotate(18deg); }
 
-        /* Primary purple pill button */
+        /* Botón principal morado */
         .btn-kf-purple {
             background: linear-gradient(180deg, #7748b3 0%, #633699 100%);
             box-shadow: 0 4px 0 #3B1A63;
             transition: transform 0.12s ease, filter 0.12s ease;
         }
         .btn-kf-purple:hover {
-            filter: brightness(1.04);
+            filter: brightness(1.05);
         }
         .btn-kf-purple:active {
             transform: translateY(2px);
             box-shadow: 0 2px 0 #3B1A63;
         }
 
-        /* Tap ripple feedback on interactive cards/buttons */
         .tap-feedback {
-            transition: transform 0.12s ease;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .tap-feedback:hover {
+            box-shadow: 0 8px 20px rgba(59, 26, 99, 0.08);
         }
         .tap-feedback:active {
-            transform: scale(0.98);
+            transform: scale(0.985);
         }
 
-        /* Toast notification */
+        /* Notificación flotante */
         #toast-banner {
-            position: absolute;
+            position: fixed;
             bottom: 76px;
             left: 50%;
             transform: translateX(-50%) translateY(12px);
             background: #3B1A63;
             color: #ffffff;
-            padding: 8px 15px;
+            padding: 10px 18px;
             border-radius: 999px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
-            box-shadow: 0 10px 24px rgba(59, 26, 99, 0.28);
-            z-index: 90;
+            box-shadow: 0 12px 26px rgba(59, 26, 99, 0.28);
+            z-index: 120;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease, transform 0.2s ease;
-            max-width: 90%;
+            max-width: 92vw;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+        @media (min-width: 768px) {
+            #toast-banner {
+                bottom: 24px;
+            }
         }
         #toast-banner.visible {
             opacity: 1;
@@ -221,445 +175,496 @@
     </style>
 </head>
 <body>
-    <div class="app-shell-wrapper">
-        <div class="device-frame" role="region" aria-label="Prototipo móvil Kawsay Familia">
-            <div class="device-notch"></div>
+    <div class="app-shell">
+        <!-- Pradera inferior con colinas verdes y flores blancas con centro amarillo -->
+        <svg viewBox="0 0 1440 110" class="pointer-events-none fixed inset-x-0 bottom-0 w-full h-24 md:h-28 z-0" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,56 Q280,18 620,52 T1440,38 L1440,110 L0,110 Z" fill="#9CE077" opacity="0.85"/>
+            <path d="M0,72 Q420,42 860,68 T1440,56 L1440,110 L0,110 Z" fill="#70C94B" opacity="0.88"/>
+            <path d="M0,86 Q560,66 1080,84 T1440,74 L1440,110 L0,110 Z" fill="#53B333" opacity="0.9"/>
+            <g transform="translate(110,76)">
+                <circle cx="0" cy="-6" r="5" fill="#fff"/><circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
+                <circle cx="3.5" cy="4.8" r="5" fill="#fff"/><circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
+                <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/><circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
+            </g>
+            <g transform="translate(460,84) scale(0.8)">
+                <circle cx="0" cy="-6" r="5" fill="#fff"/><circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
+                <circle cx="3.5" cy="4.8" r="5" fill="#fff"/><circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
+                <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/><circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
+            </g>
+            <g transform="translate(990,80) scale(0.85)">
+                <circle cx="0" cy="-6" r="5" fill="#fff"/><circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
+                <circle cx="3.5" cy="4.8" r="5" fill="#fff"/><circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
+                <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/><circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
+            </g>
+            <g transform="translate(1310,72)">
+                <circle cx="0" cy="-6" r="5" fill="#fff"/><circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
+                <circle cx="3.5" cy="4.8" r="5" fill="#fff"/><circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
+                <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/><circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
+            </g>
+        </svg>
 
-            <div class="device-screen">
-                <!-- Meadow background with green grass hills and white flowers with yellow centers -->
-                <svg viewBox="0 0 420 92" class="pointer-events-none absolute inset-x-0 bottom-14 w-full h-20 z-0" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0,48 Q95,18 205,46 T420,38 L420,92 L0,92 Z" fill="#9CE077"/>
-                    <path d="M0,62 Q125,36 250,60 T420,52 L420,92 L0,92 Z" fill="#70C94B"/>
-                    <path d="M0,74 Q150,58 310,72 T420,66 L420,92 L0,92 Z" fill="#53B333"/>
-                    <!-- Left flower -->
-                    <g transform="translate(42,63)">
-                        <circle cx="0" cy="-6" r="5" fill="#fff"/>
-                        <circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
-                    </g>
-                    <!-- Mid-left small flower -->
-                    <g transform="translate(92,77) scale(0.75)">
-                        <circle cx="0" cy="-6" r="5" fill="#fff"/>
-                        <circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
-                    </g>
-                    <!-- Mid-right flower -->
-                    <g transform="translate(316,74) scale(0.8)">
-                        <circle cx="0" cy="-6" r="5" fill="#fff"/>
-                        <circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
-                    </g>
-                    <!-- Right flower -->
-                    <g transform="translate(368,61)">
-                        <circle cx="0" cy="-6" r="5" fill="#fff"/>
-                        <circle cx="5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-3.5" cy="4.8" r="5" fill="#fff"/>
-                        <circle cx="-5.7" cy="-1.8" r="5" fill="#fff"/>
-                        <circle cx="0" cy="0" r="3.4" fill="#F7C93E"/>
-                    </g>
-                </svg>
+        <!-- Barra superior adaptable para PC y tablet -->
+        <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b-2 border-purple-200">
+            <div class="max-w-[1120px] mx-auto px-4 md:px-7 py-2.5 flex items-center justify-between gap-3">
+                <!-- Logo Kawsay Familia -->
+                <button type="button" onclick="navigateTo('screen-home')" class="flex items-center gap-2.5 text-left cursor-pointer">
+                    <div id="art-header-logo" class="w-9 h-9 rounded-2xl overflow-hidden bg-kf-purpleSoft border border-purple-200 flex items-center justify-center shrink-0"></div>
+                    <div class="leading-none">
+                        <span class="font-display text-lg md:text-xl font-bold text-kf-purpleDark">Kawsay</span>
+                        <span class="font-display text-lg md:text-xl font-bold text-kf-green">Familia</span>
+                    </div>
+                </button>
 
-                <!-- Top status bar (9:41, signal, wifi, battery) + gentle audio toggle -->
-                <div class="pt-2.5 sm:pt-8 pb-1 px-5 flex items-center justify-between text-[12px] font-extrabold text-slate-900 z-30 shrink-0">
-                    <span>9:41</span>
-                    <div class="flex items-center gap-2 text-[11px]">
-                        <button type="button" id="audio-toggle-btn" onclick="toggleAmbientAudio()" class="px-2 py-0.5 rounded-full bg-white/85 border border-purple-200 text-kf-purpleDark text-[10px] font-extrabold flex items-center gap-1 cursor-pointer" title="Música suave de inicio">
-                            <i id="audio-toggle-icon" class="fa-solid fa-volume-high text-kf-purple"></i>
-                            <span id="audio-toggle-label">Música</span>
-                        </button>
-                        <i class="fa-solid fa-signal"></i>
-                        <i class="fa-solid fa-wifi"></i>
-                        <span class="inline-flex items-center px-1 py-0.5 border border-slate-900 rounded-[4px]">
-                            <span class="w-3.5 h-2 bg-slate-900 rounded-[1px] block"></span>
-                        </span>
+                <!-- Navegación directa en PC / Escritorio -->
+                <nav class="hidden min-[900px]:flex items-center gap-1 lg:gap-1.5" aria-label="Navegación principal de escritorio">
+                    <button type="button" data-desktop-nav="screen-home" onclick="navigateTo('screen-home')" class="desktop-nav-btn px-3 py-1.5 rounded-full bg-kf-purple text-white text-xs font-extrabold cursor-pointer">
+                        Inicio
+                    </button>
+                    <button type="button" data-desktop-nav="screen-learn" onclick="navigateTo('screen-learn')" class="desktop-nav-btn px-3 py-1.5 rounded-full text-kf-purpleDark hover:bg-kf-purpleSoft text-xs font-extrabold cursor-pointer">
+                        Aprendemos
+                    </button>
+                    <button type="button" data-desktop-nav="screen-community" onclick="navigateTo('screen-community')" class="desktop-nav-btn px-3 py-1.5 rounded-full text-kf-purpleDark hover:bg-kf-purpleSoft text-xs font-extrabold cursor-pointer">
+                        Comunidad
+                    </button>
+                    <button type="button" data-desktop-nav="screen-media" onclick="navigateTo('screen-media')" class="desktop-nav-btn px-3 py-1.5 rounded-full text-kf-purpleDark hover:bg-kf-purpleSoft text-xs font-extrabold cursor-pointer">
+                        Audios y Videos
+                    </button>
+                    <button type="button" data-desktop-nav="screen-ai" onclick="navigateTo('screen-ai')" class="desktop-nav-btn px-3 py-1.5 rounded-full text-kf-purpleDark hover:bg-kf-purpleSoft text-xs font-extrabold cursor-pointer">
+                        Asistente IA
+                    </button>
+                    <button type="button" data-desktop-nav="screen-psych" onclick="navigateTo('screen-psych')" class="desktop-nav-btn px-3 py-1.5 rounded-full text-kf-purpleDark hover:bg-kf-purpleSoft text-xs font-extrabold cursor-pointer">
+                        Psicología
+                    </button>
+                    <button type="button" data-desktop-nav="screen-wellbeing" onclick="navigateTo('screen-wellbeing')" class="desktop-nav-btn px-3 py-1.5 rounded-full text-kf-purpleDark hover:bg-kf-purpleSoft text-xs font-extrabold cursor-pointer">
+                        Bienestar
+                    </button>
+                </nav>
+
+                <!-- Controles de idioma, música y cuenta -->
+                <div class="flex items-center gap-2">
+                    <div class="hidden sm:flex items-center bg-kf-purpleSoft/70 border border-purple-200 rounded-full p-0.5 text-[11px] font-extrabold">
+                        <button type="button" id="top-lang-es" onclick="setLanguage('es')" class="px-2.5 py-1 rounded-full bg-kf-purple text-white cursor-pointer">ES</button>
+                        <button type="button" id="top-lang-qu" onclick="setLanguage('qu')" class="px-2.5 py-1 rounded-full text-kf-purpleDark cursor-pointer">QU</button>
+                    </div>
+
+                    <button type="button" id="audio-toggle-btn" onclick="toggleAmbientAudio()" class="px-2.5 py-1.5 rounded-full bg-kf-peachSoft border border-amber-200 text-kf-purpleDark text-xs font-extrabold flex items-center gap-1.5 cursor-pointer" title="Música suave de inicio">
+                        <i id="audio-toggle-icon" class="fa-solid fa-volume-high text-kf-purple"></i>
+                        <span id="audio-toggle-label" class="hidden sm:inline">Música</span>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('screen-profile')" class="px-3 py-1.5 rounded-full bg-white border border-purple-200 text-kf-purpleDark text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-user text-kf-purple"></i>
+                        <span id="header-user-badge" class="hidden lg:inline">María</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área de trabajo principal -->
+        <main class="main-workspace">
+            <!-- =============================================================
+                 1. BIENVENIDA (WELCOME)
+                 ============================================================= -->
+            <section id="screen-welcome" class="screen-view active">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-8 shadow-sm">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <div id="art-welcome-scene" class="w-full h-56 sm:h-72 lg:h-80 rounded-3xl overflow-hidden border-2 border-purple-100 flex items-center justify-center bg-kf-blueSoft"></div>
+                        </div>
+
+                        <div class="lg:col-span-5 text-center lg:text-left space-y-4">
+                            <div class="title-rays">
+                                <div class="rays-col rays-left"><span></span><span></span><span></span></div>
+                                <h1 class="font-display text-4xl sm:text-5xl font-bold leading-[0.98] tracking-tight">
+                                    <span class="text-kf-purpleDark">Kawsay</span>
+                                    <span class="text-kf-green">Familia</span>
+                                </h1>
+                                <div class="rays-col rays-right"><span></span><span></span><span></span></div>
+                            </div>
+
+                            <div class="mx-auto lg:mx-0 w-32 h-1.5 rounded-full bg-kf-yellow"></div>
+
+                            <div class="bg-kf-purpleSoft border border-purple-200 rounded-2xl px-5 py-3">
+                                <p id="welcome-tagline" class="text-sm sm:text-base font-extrabold text-kf-purpleDark leading-snug">
+                                    Aprendemos juntos, crecemos en familia.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                                <button type="button" onclick="startFromWelcome()" class="btn-kf-purple tap-feedback flex-1 py-3.5 px-6 rounded-full text-white font-display text-xl font-semibold flex items-center justify-center gap-2.5 cursor-pointer">
+                                    <span id="welcome-cta-text">Comenzar</span>
+                                    <i class="fa-solid fa-arrow-right text-base"></i>
+                                </button>
+                                <button type="button" onclick="navigateTo('screen-login')" class="tap-feedback py-3.5 px-5 rounded-full bg-white border-2 border-purple-200 text-kf-purpleDark font-extrabold text-sm cursor-pointer">
+                                    Iniciar sesión
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- =============================================================
-                     SCREEN 1 — WELCOME ("Kawsay Familia")
-                     ============================================================= -->
-                <section id="screen-welcome" class="screen-view active justify-between text-center">
-                    <div id="art-welcome-scene" class="w-full h-56 sm:h-60 rounded-3xl overflow-hidden flex items-center justify-center shrink-0"></div>
-
-                    <div class="space-y-1.5 my-1">
-                        <div class="title-rays">
-                            <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h1 class="font-display text-[42px] leading-[0.96] font-bold tracking-tight">
-                                <span class="text-kf-purpleDark block">Kawsay</span>
-                                <span class="text-kf-green block">Familia</span>
-                            </h1>
-                            <div class="rays-col rays-right"><span></span><span></span><span></span></div>
-                        </div>
-
-                        <div class="mx-auto w-28 h-1.5 rounded-full bg-kf-yellow"></div>
-
-                        <div class="inline-block bg-kf-purpleSoft border border-purple-200 rounded-2xl px-5 py-2 mt-1">
-                            <p id="welcome-tagline" class="text-[14px] font-extrabold text-kf-purpleDark leading-snug">
-                                Aprendemos juntos,<br>crecemos en familia.
-                            </p>
-                        </div>
-
-                        <div class="text-kf-pink text-sm pt-0.5">
-                            <i class="fa-solid fa-heart"></i>
-                        </div>
-                    </div>
-
-                    <button type="button" onclick="startFromWelcome()" class="btn-kf-purple tap-feedback w-full py-3.5 rounded-full text-white font-display text-[22px] font-semibold flex items-center justify-center gap-2.5 cursor-pointer mb-1">
-                        <span id="welcome-cta-text">Comenzar</span>
-                        <i class="fa-solid fa-arrow-right text-lg"></i>
-                    </button>
-                </section>
-
-                <!-- =============================================================
-                     SCREEN 2 — CREAR CUENTA
-                     ============================================================= -->
-                <section id="screen-register" class="screen-view space-y-2">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-welcome')" class="w-9 h-9 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
+            <!-- =============================================================
+                 2. CREAR CUENTA (SIGN UP)
+                 ============================================================= -->
+            <section id="screen-register" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-8 max-w-4xl mx-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <button type="button" onclick="navigateTo('screen-welcome')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
                             <i class="fa-solid fa-arrow-left text-sm"></i>
                         </button>
                         <div class="title-rays">
                             <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-[26px] font-bold text-kf-purpleDark">Crear cuenta</h2>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Crear cuenta</h2>
                             <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
                         <div class="w-9"></div>
                     </div>
 
-                    <div id="art-register-family" class="w-full h-28 rounded-3xl overflow-hidden flex items-center justify-center shrink-0"></div>
-
-                    <form onsubmit="handleRegisterSubmit(event)" class="space-y-2">
-                        <div class="bg-white rounded-full px-4 py-2 border-2 border-purple-200 flex items-center gap-3">
-                            <i class="fa-solid fa-user text-kf-purple text-sm"></i>
-                            <input id="reg-name" type="text" required value="María García López" placeholder="Nombre completo" class="w-full text-xs font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-5 space-y-3">
+                            <div id="art-register-family" class="w-full h-44 md:h-56 rounded-3xl overflow-hidden border border-purple-100 flex items-center justify-center bg-kf-purpleSoft"></div>
+                            <p class="text-xs font-bold text-slate-600 text-center">
+                                Crea tu perfil familiar y elige el idioma de preferencia desde el inicio.
+                            </p>
                         </div>
 
-                        <div class="bg-white rounded-full px-4 py-2 border-2 border-purple-200 flex items-center gap-3">
-                            <i class="fa-solid fa-envelope text-kf-purple text-sm"></i>
-                            <input id="reg-email" type="email" required value="maria@example.com" placeholder="Correo electrónico" class="w-full text-xs font-extrabold text-kf-purpleDark outline-none bg-transparent">
-                        </div>
+                        <form onsubmit="handleRegisterSubmit(event)" class="md:col-span-7 space-y-3">
+                            <div class="bg-kf-cream rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
+                                <i class="fa-solid fa-user text-kf-purple text-sm"></i>
+                                <input id="reg-name" type="text" required value="María García López" placeholder="Nombre completo" class="w-full text-xs sm:text-sm font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                            </div>
 
-                        <div class="bg-white rounded-full px-4 py-2 border-2 border-purple-200 flex items-center gap-3">
-                            <i class="fa-solid fa-phone text-kf-purple text-sm"></i>
-                            <input id="reg-phone" type="tel" value="999 000 000" placeholder="Celular" class="w-full text-xs font-extrabold text-kf-purpleDark outline-none bg-transparent">
-                        </div>
+                            <div class="bg-kf-cream rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-kf-purple text-sm"></i>
+                                <input id="reg-email" type="email" required value="maria@example.com" placeholder="Correo electrónico" class="w-full text-xs sm:text-sm font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                            </div>
 
-                        <div class="bg-white rounded-full px-4 py-2 border-2 border-purple-200 flex items-center gap-3">
-                            <i class="fa-solid fa-lock text-kf-purple text-sm"></i>
-                            <input id="reg-password" type="password" required value="12345678" placeholder="Contraseña" class="w-full text-xs font-extrabold text-kf-purpleDark outline-none bg-transparent">
-                            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="text-kf-purpleDark cursor-pointer p-1" aria-label="Mostrar u ocultar contraseña">
-                                <i class="fa-solid fa-eye-slash text-xs"></i>
-                            </button>
-                        </div>
+                            <div class="bg-kf-cream rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
+                                <i class="fa-solid fa-phone text-kf-purple text-sm"></i>
+                                <input id="reg-phone" type="tel" value="999 000 000" placeholder="Celular" class="w-full text-xs sm:text-sm font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                            </div>
 
-                        <div class="pt-0.5">
-                            <p class="text-center text-xs font-extrabold text-kf-purpleDark mb-1.5">Selecciona tu idioma:</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" id="btn-reg-es" onclick="setLanguage('es')" class="py-2 px-3 rounded-full bg-kf-purple text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-                                    <span>Español</span>
-                                    <span class="inline-flex flex-col w-4 h-3 rounded-[2px] overflow-hidden border border-white/60">
-                                        <span class="h-1 bg-red-600 block"></span>
-                                        <span class="h-1 bg-yellow-400 block"></span>
-                                        <span class="h-1 bg-red-600 block"></span>
-                                    </span>
-                                </button>
-                                <button type="button" id="btn-reg-qu" onclick="setLanguage('qu')" class="py-2 px-3 rounded-full bg-kf-purpleSoft text-kf-purpleDark text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-                                    <span>Quechua</span>
-                                    <canvas id="wiphala-badge" width="18" height="14" class="rounded-[2px] border border-purple-300"></canvas>
+                            <div class="bg-kf-cream rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
+                                <i class="fa-solid fa-lock text-kf-purple text-sm"></i>
+                                <input id="reg-password" type="password" required value="12345678" placeholder="Contraseña" class="w-full text-xs sm:text-sm font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                                <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="text-kf-purpleDark cursor-pointer p-1" aria-label="Mostrar u ocultar contraseña">
+                                    <i class="fa-solid fa-eye-slash text-xs"></i>
                                 </button>
                             </div>
-                        </div>
 
-                        <button type="submit" class="btn-kf-purple tap-feedback w-full py-3 rounded-full text-white font-display text-lg font-semibold flex items-center justify-center gap-2 cursor-pointer mt-1">
-                            <span>Registrarse</span>
-                            <i class="fa-solid fa-arrow-right text-sm"></i>
-                        </button>
-                    </form>
+                            <div>
+                                <p class="text-xs font-extrabold text-kf-purpleDark mb-1.5">Selecciona tu idioma:</p>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" id="btn-reg-es" onclick="setLanguage('es')" class="py-2 px-3 rounded-full bg-kf-purple text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+                                        <span>Español</span>
+                                        <span class="inline-flex flex-col w-4 h-3 rounded-[2px] overflow-hidden border border-white/60">
+                                            <span class="h-1 bg-red-600 block"></span>
+                                            <span class="h-1 bg-yellow-400 block"></span>
+                                            <span class="h-1 bg-red-600 block"></span>
+                                        </span>
+                                    </button>
+                                    <button type="button" id="btn-reg-qu" onclick="setLanguage('qu')" class="py-2 px-3 rounded-full bg-kf-purpleSoft text-kf-purpleDark text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+                                        <span>Quechua</span>
+                                        <canvas id="wiphala-badge" width="18" height="14" class="rounded-[2px] border border-purple-300"></canvas>
+                                    </button>
+                                </div>
+                            </div>
 
-                    <p class="text-center text-xs font-bold text-kf-purpleDark">
-                        ¿Ya tienes una cuenta?
-                        <button type="button" onclick="navigateTo('screen-login')" class="underline font-extrabold text-kf-purple cursor-pointer">
-                            Inicia sesión
-                        </button>
-                    </p>
-                </section>
+                            <button type="submit" class="btn-kf-purple tap-feedback w-full py-3 rounded-full text-white font-display text-lg font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Registrarse</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
 
-                <!-- =============================================================
-                     SCREEN 3 — INICIAR SESIÓN
-                     ============================================================= -->
-                <section id="screen-login" class="screen-view space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-register')" class="w-9 h-9 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
+                            <p class="text-center text-xs font-bold text-kf-purpleDark pt-1">
+                                ¿Ya tienes una cuenta?
+                                <button type="button" onclick="navigateTo('screen-login')" class="underline font-extrabold text-kf-purple cursor-pointer">
+                                    Inicia sesión
+                                </button>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 3. INICIAR SESIÓN (SIGN IN)
+                 ============================================================= -->
+            <section id="screen-login" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-8 max-w-4xl mx-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <button type="button" onclick="navigateTo('screen-register')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
                             <i class="fa-solid fa-arrow-left text-sm"></i>
                         </button>
                         <div class="title-rays">
                             <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-[26px] font-bold text-kf-purpleDark">Iniciar sesión</h2>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Iniciar sesión</h2>
                             <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
-                        <button type="button" onclick="showToast('Notificaciones activadas')" class="w-9 h-9 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Notificaciones">
+                        <button type="button" onclick="showToast('Notificaciones activadas')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Notificaciones">
                             <i class="fa-solid fa-bell text-sm"></i>
                         </button>
                     </div>
 
-                    <div id="art-login-family" class="w-full h-32 rounded-3xl overflow-hidden flex items-center justify-center shrink-0"></div>
-
-                    <form onsubmit="handleLoginSubmit(event)" class="space-y-2.5">
-                        <div class="bg-white rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
-                            <i class="fa-solid fa-envelope text-kf-purple text-sm"></i>
-                            <input id="login-email" type="email" required value="maria@example.com" placeholder="Correo electrónico" class="w-full text-xs font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-5">
+                            <div id="art-login-family" class="w-full h-44 md:h-56 rounded-3xl overflow-hidden border border-purple-100 flex items-center justify-center bg-kf-purpleSoft"></div>
                         </div>
 
-                        <div class="bg-white rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
-                            <i class="fa-solid fa-lock text-kf-purple text-sm"></i>
-                            <input id="login-password" type="password" required value="12345678" placeholder="Contraseña" class="w-full text-xs font-extrabold text-kf-purpleDark outline-none bg-transparent">
-                            <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="text-kf-purpleDark cursor-pointer p-1" aria-label="Mostrar u ocultar contraseña">
-                                <i class="fa-solid fa-eye-slash text-xs"></i>
+                        <div class="md:col-span-7 space-y-3">
+                            <form onsubmit="handleLoginSubmit(event)" class="space-y-3">
+                                <div class="bg-kf-cream rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
+                                    <i class="fa-solid fa-envelope text-kf-purple text-sm"></i>
+                                    <input id="login-email" type="email" required value="maria@example.com" placeholder="Correo electrónico" class="w-full text-xs sm:text-sm font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                                </div>
+
+                                <div class="bg-kf-cream rounded-full px-4 py-2.5 border-2 border-purple-200 flex items-center gap-3">
+                                    <i class="fa-solid fa-lock text-kf-purple text-sm"></i>
+                                    <input id="login-password" type="password" required value="12345678" placeholder="Contraseña" class="w-full text-xs sm:text-sm font-extrabold text-kf-purpleDark outline-none bg-transparent">
+                                    <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="text-kf-purpleDark cursor-pointer p-1" aria-label="Mostrar u ocultar contraseña">
+                                        <i class="fa-solid fa-eye-slash text-xs"></i>
+                                    </button>
+                                </div>
+
+                                <button type="submit" class="btn-kf-purple tap-feedback w-full py-3 rounded-full text-white font-display text-lg font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                                    <span>Ingresar</span>
+                                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                                </button>
+                            </form>
+
+                            <div class="flex items-center gap-3 text-xs font-extrabold text-kf-purpleDark">
+                                <span class="flex-1 h-[1.5px] bg-purple-200"></span>
+                                <span>o</span>
+                                <span class="flex-1 h-[1.5px] bg-purple-200"></span>
+                            </div>
+
+                            <button type="button" onclick="handleGoogleLogin()" class="tap-feedback w-full py-2.5 px-4 rounded-full bg-white border-2 border-purple-200 text-kf-purpleDark font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2.5 cursor-pointer">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-red-600 font-black text-xs flex items-center justify-center">G</span>
+                                <span>Continuar con Google</span>
                             </button>
+
+                            <div class="text-center pt-1">
+                                <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-extrabold text-kf-purpleDark underline cursor-pointer">
+                                    ¿Olvidaste tu contraseña?
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 4. INICIO (HOME DASHBOARD — 6 MÓDULOS PRINCIPALES)
+                 ============================================================= -->
+            <section id="screen-home" class="screen-view space-y-4">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[28px] p-4 md:p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                        <div class="lg:col-span-4 flex items-center gap-3">
+                            <div id="art-home-family" class="w-28 h-24 sm:w-32 sm:h-28 rounded-2xl overflow-hidden border border-purple-100 flex items-center justify-center bg-kf-purpleSoft shrink-0"></div>
+                            <div class="bg-kf-peachSoft border-2 border-amber-200 rounded-3xl px-4 py-2.5 flex-1">
+                                <p id="home-hello-text" class="font-display text-lg sm:text-xl font-bold text-kf-purpleDark">¡Hola, María!</p>
+                                <p id="home-sub-text" class="text-xs sm:text-sm font-bold text-kf-purpleDark/90 leading-snug">
+                                    Sigamos construyendo una familia más feliz <i class="fa-solid fa-heart text-kf-pink"></i>
+                                </p>
+                            </div>
                         </div>
 
-                        <button type="submit" class="btn-kf-purple tap-feedback w-full py-3 rounded-full text-white font-display text-lg font-semibold flex items-center justify-center gap-2 cursor-pointer">
-                            <span>Ingresar</span>
-                            <i class="fa-solid fa-arrow-right text-sm"></i>
-                        </button>
-                    </form>
-
-                    <div class="flex items-center gap-3 text-xs font-extrabold text-kf-purpleDark">
-                        <span class="flex-1 h-[1.5px] bg-purple-200"></span>
-                        <span>o</span>
-                        <span class="flex-1 h-[1.5px] bg-purple-200"></span>
+                        <div class="lg:col-span-8 flex flex-wrap items-center justify-between gap-2 bg-kf-cream border border-purple-200 rounded-2xl px-4 py-2.5">
+                            <span class="text-xs sm:text-sm font-extrabold text-kf-purpleDark flex items-center gap-2">
+                                <i class="fa-solid fa-globe text-sky-500"></i>
+                                <span id="home-lang-label">Idioma de la plataforma:</span>
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="home-lang-es" onclick="setLanguage('es')" class="px-3.5 py-1.5 rounded-full bg-kf-purple text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                                    <span>Español</span>
+                                    <i class="fa-solid fa-check text-[10px]"></i>
+                                </button>
+                                <button type="button" id="home-lang-qu" onclick="setLanguage('qu')" class="px-3.5 py-1.5 rounded-full bg-kf-purpleSoft text-kf-purpleDark text-xs font-extrabold cursor-pointer">
+                                    Quechua
+                                </button>
+                            </div>
+                        </div>
                     </div>
+                </div>
 
-                    <button type="button" onclick="handleGoogleLogin()" class="tap-feedback w-full py-2.5 px-4 rounded-full bg-white border-2 border-purple-200 text-kf-purpleDark font-extrabold text-xs flex items-center justify-center gap-2.5 cursor-pointer">
-                        <span class="w-5 h-5 rounded-full bg-amber-100 text-red-600 font-black text-xs flex items-center justify-center">G</span>
-                        <span>Continuar con Google</span>
+                <!-- Cuadrícula de 6 módulos: 2 columnas en móvil, 3 en PC -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-4">
+                    <button type="button" onclick="navigateTo('screen-learn')" class="tap-feedback bg-kf-peachSoft border-2 border-amber-200 rounded-3xl p-4 flex items-center justify-between text-left cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div id="art-tile-learn" class="w-12 h-12 shrink-0 flex items-center justify-center bg-white/80 rounded-2xl p-1"></div>
+                            <div>
+                                <span class="font-display text-base sm:text-lg font-bold text-kf-purpleDark block leading-tight">Aprendemos en familia</span>
+                                <span class="text-xs font-bold text-slate-600">Guías de crianza, infancia y emociones</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-sm text-kf-purpleDark ml-2"></i>
                     </button>
 
-                    <div class="text-center pt-0.5">
-                        <button type="button" onclick="handleForgotPassword()" class="text-xs font-extrabold text-kf-purpleDark underline cursor-pointer">
-                            ¿Olvidaste tu contraseña?
-                        </button>
-                    </div>
-                </section>
-
-                <!-- =============================================================
-                     SCREEN 4 — INICIO (HOME DASHBOARD)
-                     ============================================================= -->
-                <section id="screen-home" class="screen-view space-y-2">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-profile')" class="w-9 h-9 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Menú principal">
-                            <i class="fa-solid fa-bars text-sm"></i>
-                        </button>
-                        <div class="title-rays">
-                            <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <div class="text-center leading-[0.95]">
-                                <span class="font-display text-xl font-bold text-kf-purpleDark block">Kawsay</span>
-                                <span class="font-display text-xl font-bold text-kf-green block">Familia</span>
+                    <button type="button" onclick="navigateTo('screen-community')" class="tap-feedback bg-kf-pinkSoft border-2 border-pink-200 rounded-3xl p-4 flex items-center justify-between text-left cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div id="art-tile-community" class="w-12 h-12 shrink-0 flex items-center justify-center bg-white/80 rounded-2xl p-1"></div>
+                            <div>
+                                <span class="font-display text-base sm:text-lg font-bold text-kf-purpleDark block leading-tight">Comunidad Familiar</span>
+                                <span class="text-xs font-bold text-slate-600">Publicaciones, retos y apoyo mutuo</span>
                             </div>
-                            <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
-                        <button type="button" onclick="showToast('Tienes 2 recordatorios familiares hoy')" class="w-9 h-9 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center relative cursor-pointer" aria-label="Notificaciones">
-                            <i class="fa-solid fa-bell text-sm"></i>
-                            <span class="w-2 h-2 rounded-full bg-kf-pink absolute top-2 right-2"></span>
-                        </button>
-                    </div>
-
-                    <!-- Hugging family + warm speech card -->
-                    <div class="grid grid-cols-12 gap-2 items-center">
-                        <div id="art-home-family" class="col-span-5 h-24 rounded-2xl overflow-hidden flex items-center justify-center"></div>
-                        <div class="col-span-7 bg-kf-peachSoft border-2 border-amber-200 rounded-3xl px-3 py-2 text-center">
-                            <p id="home-hello-text" class="font-display text-base font-bold text-kf-purpleDark">¡Hola, María!</p>
-                            <p id="home-sub-text" class="text-[11px] font-bold text-kf-purpleDark/90 leading-snug">
-                                Sigamos construyendo<br>una familia más feliz <i class="fa-solid fa-heart text-kf-pink"></i>
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- 6 pastel module cards -->
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="navigateTo('screen-learn')" class="tap-feedback bg-kf-peachSoft border-2 border-amber-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex flex-col items-center justify-center w-full text-center">
-                                <div id="art-tile-learn" class="w-9 h-9 mb-0.5 flex items-center justify-center"></div>
-                                <span class="font-display text-xs font-bold text-kf-purpleDark leading-tight">Aprendemos<br>en familia</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-kf-purpleDark ml-1"></i>
-                        </button>
-
-                        <button type="button" onclick="navigateTo('screen-community')" class="tap-feedback bg-kf-pinkSoft border-2 border-pink-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex flex-col items-center justify-center w-full text-center">
-                                <div id="art-tile-community" class="w-9 h-9 mb-0.5 flex items-center justify-center"></div>
-                                <span class="font-display text-xs font-bold text-kf-purpleDark leading-tight">Comunidad<br>Familiar</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-kf-purpleDark ml-1"></i>
-                        </button>
-
-                        <button type="button" onclick="navigateTo('screen-media')" class="tap-feedback bg-kf-greenSoft border-2 border-green-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex flex-col items-center justify-center w-full text-center">
-                                <div id="art-tile-media" class="w-9 h-9 mb-0.5 flex items-center justify-center"></div>
-                                <span class="font-display text-xs font-bold text-kf-purpleDark leading-tight">Audios y<br>Videos</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-kf-purpleDark ml-1"></i>
-                        </button>
-
-                        <button type="button" onclick="navigateTo('screen-ai')" class="tap-feedback bg-kf-purpleSoft border-2 border-purple-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex flex-col items-center justify-center w-full text-center">
-                                <div id="art-tile-ai" class="w-9 h-9 mb-0.5 flex items-center justify-center"></div>
-                                <span class="font-display text-xs font-bold text-kf-purpleDark leading-tight">Asistente IA<br>(Kawsay)</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-kf-purpleDark ml-1"></i>
-                        </button>
-
-                        <button type="button" onclick="navigateTo('screen-psych')" class="tap-feedback bg-kf-blueSoft border-2 border-sky-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex flex-col items-center justify-center w-full text-center">
-                                <div id="art-tile-psych" class="w-9 h-9 mb-0.5 flex items-center justify-center"></div>
-                                <span class="font-display text-xs font-bold text-kf-purpleDark leading-tight">Orientación<br>Psicológica</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-kf-purpleDark ml-1"></i>
-                        </button>
-
-                        <button type="button" onclick="navigateTo('screen-wellbeing')" class="tap-feedback bg-kf-limeSoft border-2 border-lime-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex flex-col items-center justify-center w-full text-center">
-                                <div id="art-tile-wellbeing" class="w-9 h-9 mb-0.5 flex items-center justify-center"></div>
-                                <span class="font-display text-xs font-bold text-kf-purpleDark leading-tight">Bienestar<br>Familiar</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-xs text-kf-purpleDark ml-1"></i>
-                        </button>
-                    </div>
-
-                    <!-- Language switcher bar -->
-                    <div class="bg-white border-2 border-purple-200 rounded-full px-3 py-1.5 flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-kf-purpleDark flex items-center gap-1.5">
-                            <i class="fa-solid fa-globe text-sky-500"></i>
-                            <span id="home-lang-label">Idioma:</span>
-                        </span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" id="home-lang-es" onclick="setLanguage('es')" class="px-3 py-1 rounded-full bg-kf-purple text-white text-[11px] font-extrabold flex items-center gap-1 cursor-pointer">
-                                <span>Español</span>
-                                <i class="fa-solid fa-check text-[10px]"></i>
-                            </button>
-                            <button type="button" id="home-lang-qu" onclick="setLanguage('qu')" class="px-3 py-1 rounded-full bg-kf-purpleSoft text-kf-purpleDark text-[11px] font-extrabold cursor-pointer">
-                                Quechua
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =============================================================
-                     SCREEN 5 — APRENDEMOS EN FAMILIA
-                     ============================================================= -->
-                <section id="screen-learn" class="screen-view space-y-2">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
-                        </button>
-                        <div class="title-rays">
-                            <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-lg font-bold text-kf-purpleDark leading-tight text-center">Aprendemos<br>en familia</h2>
-                            <div class="rays-col rays-right"><span></span><span></span><span></span></div>
-                        </div>
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Inicio">
-                            <i class="fa-solid fa-house text-xs"></i>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-12 gap-2 items-center">
-                        <div id="art-learn-book" class="col-span-6 h-24 rounded-2xl overflow-hidden flex items-center justify-center"></div>
-                        <div class="col-span-6 bg-kf-peachSoft border-2 border-amber-200 rounded-2xl p-2 text-center">
-                            <p class="text-[11px] font-extrabold text-kf-purpleDark leading-snug">
-                                Juntos aprendemos<br>a construir<br>una familia<br>más feliz <i class="fa-solid fa-heart text-kf-pink"></i>
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="mx-auto bg-kf-purpleSoft border border-purple-200 rounded-full px-4 py-1 text-xs font-extrabold text-kf-purpleDark">
-                        Selecciona un tema:
-                    </div>
-
-                    <div id="learn-topics-list" class="space-y-1.5"></div>
-
-                    <button type="button" onclick="navigateTo('screen-home')" class="btn-kf-purple tap-feedback w-full py-2.5 rounded-full text-white font-display text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer mt-1">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>Volver al inicio</span>
+                        <i class="fa-solid fa-chevron-right text-sm text-kf-purpleDark ml-2"></i>
                     </button>
-                </section>
 
-                <!-- =============================================================
-                     SCREEN 6 — COMUNIDAD FAMILIAR
-                     ============================================================= -->
-                <section id="screen-community" class="screen-view space-y-2">
+                    <button type="button" onclick="navigateTo('screen-media')" class="tap-feedback bg-kf-greenSoft border-2 border-green-200 rounded-3xl p-4 flex items-center justify-between text-left cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div id="art-tile-media" class="w-12 h-12 shrink-0 flex items-center justify-center bg-white/80 rounded-2xl p-1"></div>
+                            <div>
+                                <span class="font-display text-base sm:text-lg font-bold text-kf-purpleDark block leading-tight">Audios y Videos</span>
+                                <span class="text-xs font-bold text-slate-600">Contenido bilingüe y descarga offline</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-sm text-kf-purpleDark ml-2"></i>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('screen-ai')" class="tap-feedback bg-kf-purpleSoft border-2 border-purple-200 rounded-3xl p-4 flex items-center justify-between text-left cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div id="art-tile-ai" class="w-12 h-12 shrink-0 flex items-center justify-center bg-white/80 rounded-2xl p-1"></div>
+                            <div>
+                                <span class="font-display text-base sm:text-lg font-bold text-kf-purpleDark block leading-tight">Asistente IA (Kawsay)</span>
+                                <span class="text-xs font-bold text-slate-600">Consejos rápidos y chat orientador</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-sm text-kf-purpleDark ml-2"></i>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('screen-psych')" class="tap-feedback bg-kf-blueSoft border-2 border-sky-200 rounded-3xl p-4 flex items-center justify-between text-left cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div id="art-tile-psych" class="w-12 h-12 shrink-0 flex items-center justify-center bg-white/80 rounded-2xl p-1"></div>
+                            <div>
+                                <span class="font-display text-base sm:text-lg font-bold text-kf-purpleDark block leading-tight">Orientación Psicológica</span>
+                                <span class="text-xs font-bold text-slate-600">Reserva de citas remotas (ES / QU)</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-sm text-kf-purpleDark ml-2"></i>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('screen-wellbeing')" class="tap-feedback bg-kf-limeSoft border-2 border-lime-200 rounded-3xl p-4 flex items-center justify-between text-left cursor-pointer">
+                        <div class="flex items-center gap-3.5">
+                            <div id="art-tile-wellbeing" class="w-12 h-12 shrink-0 flex items-center justify-center bg-white/80 rounded-2xl p-1"></div>
+                            <div>
+                                <span class="font-display text-base sm:text-lg font-bold text-kf-purpleDark block leading-tight">Bienestar Familiar</span>
+                                <span class="text-xs font-bold text-slate-600">Termómetro emocional y planes</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-sm text-kf-purpleDark ml-2"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 5. APRENDEMOS EN FAMILIA
+                 ============================================================= -->
+            <section id="screen-learn" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-7 space-y-4">
                     <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
                         </button>
                         <div class="title-rays">
                             <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-lg font-bold text-kf-purpleDark leading-tight text-center">Comunidad<br>Familiar</h2>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Aprendemos en familia</h2>
                             <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
-                        <button type="button" onclick="showToast('Nuevos mensajes en la comunidad')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center relative cursor-pointer" aria-label="Notificaciones">
-                            <i class="fa-solid fa-bell text-xs"></i>
-                            <span class="w-2 h-2 rounded-full bg-kf-pink absolute top-1.5 right-1.5"></span>
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Inicio">
+                            <i class="fa-solid fa-house text-sm"></i>
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-12 gap-2 items-center">
-                        <div id="art-community-family" class="col-span-6 h-24 rounded-2xl overflow-hidden flex items-center justify-center"></div>
-                        <div class="col-span-6 bg-kf-peachSoft border-2 border-amber-200 rounded-2xl p-2 text-center">
-                            <p class="text-[11px] font-extrabold text-kf-purpleDark leading-snug">
-                                Comparte experiencias,<br>aprendamos<br>y apoyémonos<br>en familia. <i class="fa-solid fa-heart text-kf-pink"></i>
-                            </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <div class="lg:col-span-4 space-y-3">
+                            <div id="art-learn-book" class="w-full h-44 rounded-3xl overflow-hidden border border-purple-100 flex items-center justify-center bg-kf-purpleSoft"></div>
+                            <div class="bg-kf-peachSoft border-2 border-amber-200 rounded-2xl p-3 text-center">
+                                <p class="text-xs sm:text-sm font-extrabold text-kf-purpleDark leading-snug">
+                                    Juntos aprendemos a construir una familia más feliz <i class="fa-solid fa-heart text-kf-pink"></i>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-8 space-y-3">
+                            <div class="inline-block bg-kf-purpleSoft border border-purple-200 rounded-full px-4 py-1 text-xs font-extrabold text-kf-purpleDark">
+                                Selecciona un tema:
+                            </div>
+                            <div id="learn-topics-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                         </div>
                     </div>
+                </div>
+            </section>
 
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="comm-tab-posts" onclick="setCommunityTab('posts')" class="py-1.5 rounded-full bg-kf-purple text-white text-xs font-extrabold cursor-pointer">
-                            Publicaciones
-                        </button>
-                        <button type="button" id="comm-tab-challenges" onclick="setCommunityTab('challenges')" class="py-1.5 rounded-full bg-kf-purpleSoft text-kf-purpleDark text-xs font-extrabold cursor-pointer">
-                            Actividades y retos
-                        </button>
-                    </div>
-
-                    <form onsubmit="handleAddCommunityPost(event)" class="bg-white rounded-2xl px-3 py-1.5 border-2 border-purple-200 flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-full bg-kf-pinkSoft text-kf-pink font-display text-xs font-bold flex items-center justify-center shrink-0">M</span>
-                        <input id="comm-input" type="text" required placeholder="¿Qué quieres compartir hoy?" class="flex-1 text-xs font-bold text-kf-purpleDark outline-none bg-transparent">
-                        <button type="button" onclick="showToast('Imagen familiar lista para adjuntar')" class="text-kf-purple cursor-pointer p-1" aria-label="Agregar imagen">
-                            <i class="fa-regular fa-image text-sm"></i>
-                        </button>
-                        <button type="submit" class="text-kf-purple cursor-pointer p-1" aria-label="Publicar">
-                            <i class="fa-solid fa-paper-plane text-sm"></i>
-                        </button>
-                    </form>
-
-                    <div id="community-content" class="space-y-2"></div>
-
-                    <button type="button" onclick="document.getElementById('comm-input').focus()" class="self-end w-11 h-11 rounded-full bg-kf-purple text-white shadow-lg flex items-center justify-center cursor-pointer" aria-label="Nueva publicación">
-                        <i class="fa-solid fa-pen text-sm"></i>
-                    </button>
-                </section>
-
-                <!-- =============================================================
-                     SCREEN 7 — AUDIOS Y VIDEOS
-                     ============================================================= -->
-                <section id="screen-media" class="screen-view space-y-2">
+            <!-- =============================================================
+                 6. COMUNIDAD FAMILIAR
+                 ============================================================= -->
+            <section id="screen-community" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-7 space-y-4">
                     <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
                         </button>
                         <div class="title-rays">
                             <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-xl font-bold text-kf-purpleDark">Audios y Videos</h2>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Comunidad Familiar</h2>
+                            <div class="rays-col rays-right"><span></span><span></span><span></span></div>
+                        </div>
+                        <button type="button" onclick="openComposePostModal()" class="px-3.5 py-2 rounded-full bg-kf-purple text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-pen"></i>
+                            <span>Nueva publicación</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <div class="lg:col-span-4 space-y-3">
+                            <div id="art-community-family" class="w-full h-44 rounded-3xl overflow-hidden border border-purple-100 flex items-center justify-center bg-kf-purpleSoft"></div>
+                            <div class="bg-kf-peachSoft border-2 border-amber-200 rounded-2xl p-3 text-center">
+                                <p class="text-xs sm:text-sm font-extrabold text-kf-purpleDark leading-snug">
+                                    Comparte experiencias, aprendamos y apoyémonos en familia. <i class="fa-solid fa-heart text-kf-pink"></i>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-8 space-y-3">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" id="comm-tab-posts" onclick="setCommunityTab('posts')" class="py-2 rounded-full bg-kf-purple text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                                    Publicaciones
+                                </button>
+                                <button type="button" id="comm-tab-challenges" onclick="setCommunityTab('challenges')" class="py-2 rounded-full bg-kf-purpleSoft text-kf-purpleDark text-xs sm:text-sm font-extrabold cursor-pointer">
+                                    Actividades y retos
+                                </button>
+                            </div>
+
+                            <form onsubmit="handleAddCommunityPost(event)" class="bg-kf-cream rounded-2xl px-3.5 py-2 border-2 border-purple-200 flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-full bg-kf-pinkSoft text-kf-pink font-display text-sm font-bold flex items-center justify-center shrink-0">M</span>
+                                <input id="comm-input" type="text" required placeholder="¿Qué quieres compartir hoy?" class="flex-1 text-xs sm:text-sm font-bold text-kf-purpleDark outline-none bg-transparent">
+                                <button type="button" onclick="openComposePostModal()" class="text-kf-purple cursor-pointer p-1.5" aria-label="Abrir editor completo">
+                                    <i class="fa-regular fa-image text-sm"></i>
+                                </button>
+                                <button type="submit" class="px-3 py-1.5 rounded-full bg-kf-purple text-white text-xs font-extrabold cursor-pointer">
+                                    Publicar
+                                </button>
+                            </form>
+
+                            <div id="community-content" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 7. AUDIOS Y VIDEOS
+                 ============================================================= -->
+            <section id="screen-media" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </button>
+                        <div class="title-rays">
+                            <div class="rays-col rays-left"><span></span><span></span><span></span></div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Audios y Videos</h2>
                             <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
                         <button type="button" onclick="openMediaPlayer(0)" class="w-9 h-9 rounded-full bg-kf-purple text-white flex items-center justify-center cursor-pointer" aria-label="Reproducir">
@@ -667,297 +672,236 @@
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="media-pill-es" onclick="setMediaLanguage('es')" class="py-2 rounded-full bg-kf-purple text-white text-xs font-extrabold cursor-pointer">
-                            Español
-                        </button>
-                        <button type="button" id="media-pill-qu" onclick="setMediaLanguage('qu')" class="py-2 rounded-full bg-white text-kf-purpleDark border border-purple-200 text-xs font-extrabold cursor-pointer">
-                            Quechua
-                        </button>
-                    </div>
-
-                    <div id="media-cards-container" class="space-y-2"></div>
-
-                    <!-- Interactive media player bar -->
-                    <div id="media-player-bar" class="bg-white border-2 border-purple-200 rounded-2xl p-2.5 space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <p id="media-player-title" class="text-xs font-extrabold text-kf-purpleDark truncate">Consejos para una crianza feliz</p>
-                                <p id="media-player-script" class="text-[10px] font-bold text-slate-600 line-clamp-2">
-                                    Escucha y conversa en familia: valida las emociones con ternura y acuerda límites claros.
-                                </p>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <div class="lg:col-span-7 space-y-3">
+                            <div class="grid grid-cols-2 gap-2.5 max-w-sm">
+                                <button type="button" id="media-pill-es" onclick="setMediaLanguage('es')" class="py-2 rounded-full bg-kf-purple text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                                    Español
+                                </button>
+                                <button type="button" id="media-pill-qu" onclick="setMediaLanguage('qu')" class="py-2 rounded-full bg-kf-purpleSoft text-kf-purpleDark text-xs sm:text-sm font-extrabold cursor-pointer">
+                                    Quechua
+                                </button>
                             </div>
-                            <button type="button" onclick="toggleMediaPlayState()" class="w-8 h-8 rounded-full bg-kf-purple text-white flex items-center justify-center shrink-0 cursor-pointer" aria-label="Reproducir o pausar">
-                                <i id="media-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
-                            </button>
+
+                            <div id="media-cards-container" class="space-y-2.5"></div>
                         </div>
-                        <input id="media-progress" type="range" min="0" max="100" value="30" oninput="setMediaProgress(this.value)" class="w-full accent-kf-purple h-1.5 cursor-pointer" aria-label="Progreso de audio o video">
+
+                        <div class="lg:col-span-5 space-y-3">
+                            <div id="media-player-bar" class="bg-kf-cream border-2 border-purple-200 rounded-3xl p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-extrabold uppercase tracking-wide text-kf-purple">Reproductor activo</span>
+                                        <p id="media-player-title" class="font-display text-base font-bold text-kf-purpleDark truncate">Consejos para una crianza feliz</p>
+                                    </div>
+                                    <button type="button" onclick="toggleMediaPlayState()" class="w-10 h-10 rounded-full bg-kf-purple text-white flex items-center justify-center shrink-0 cursor-pointer" aria-label="Reproducir o pausar">
+                                        <i id="media-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+                                    </button>
+                                </div>
+                                <p id="media-player-script" class="text-xs font-bold text-slate-700 leading-relaxed">
+                                    Guión (ES): Los límites claros y el afecto diario ayudan a los niños a sentirse seguros y escuchados.
+                                </p>
+                                <input id="media-progress" type="range" min="0" max="100" value="30" oninput="setMediaProgress(this.value)" class="w-full accent-kf-purple h-2 cursor-pointer" aria-label="Progreso de reproducción">
+                                <div class="flex items-center justify-between gap-2 pt-1">
+                                    <button type="button" onclick="openMediaPreviewModal()" class="px-3.5 py-2 rounded-full bg-white border border-purple-200 text-kf-purpleDark text-xs font-extrabold cursor-pointer">
+                                        Abrir vista previa
+                                    </button>
+                                    <button type="button" onclick="downloadSelectedMedia()" class="px-3.5 py-2 rounded-full bg-kf-peachSoft border border-amber-200 text-kf-purpleDark text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>Descargar offline</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </div>
+            </section>
 
-                    <button type="button" onclick="downloadSelectedMedia()" class="tap-feedback w-full bg-kf-peachSoft border-2 border-amber-200 rounded-full py-2 px-4 flex items-center justify-between text-xs font-extrabold text-kf-purpleDark cursor-pointer">
-                        <span class="flex items-center gap-2">
-                            <i class="fa-solid fa-headphones text-sky-500 text-base"></i>
-                            <span>También puedes descargar el contenido</span>
-                        </span>
-                        <i class="fa-solid fa-download text-kf-purpleDark text-sm"></i>
-                    </button>
-                </section>
-
-                <!-- =============================================================
-                     SCREEN 8 — ASISTENTE IA (KAWSAY)
-                     ============================================================= -->
-                <section id="screen-ai" class="screen-view space-y-1.5">
+            <!-- =============================================================
+                 8. ASISTENTE IA (KAWSAY)
+                 ============================================================= -->
+            <section id="screen-ai" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-7 space-y-4">
                     <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
                         </button>
                         <div class="title-rays">
                             <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-xl font-bold text-kf-purpleDark">Asistente IA</h2>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Asistente IA</h2>
                             <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
-                        <button type="button" onclick="showToast('Plan Familiar disponible desde S/ 9.90/mes')" class="px-2.5 py-1 rounded-full bg-amber-200 border border-amber-300 text-amber-950 text-[11px] font-extrabold flex items-center gap-1 cursor-pointer">
+                        <button type="button" onclick="showToast('Plan Familiar disponible desde S/ 9.90/mes')" class="px-3 py-1.5 rounded-full bg-amber-200 border border-amber-300 text-amber-950 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-crown text-amber-600"></i>
                             <span>Premium</span>
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-12 gap-2 items-center">
-                        <div id="art-ai-robot" class="col-span-5 h-24 rounded-2xl overflow-hidden flex items-center justify-center"></div>
-                        <div class="col-span-7 bg-kf-blueSoft border-2 border-sky-200 rounded-3xl p-2 text-center">
-                            <p class="text-[11px] font-extrabold text-kf-purpleDark leading-snug">
-                                ¡Hola! Soy <span class="text-kf-purple">Kawsay</span>,<br>tu asistente virtual.<br>¿Cómo puedo ayudarte<br>hoy?
-                            </p>
-                            <i class="fa-solid fa-heart text-kf-pink text-xs mt-0.5"></i>
-                        </div>
-                    </div>
-
-                    <div class="mx-auto bg-kf-purpleSoft border border-purple-200 rounded-full px-3.5 py-0.5 text-[11px] font-extrabold text-kf-purpleDark">
-                        Explora nuestras opciones:
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="openAiChatWithTopic('Consejos para la crianza', 'Establece rutinas previsibles, usa un tono cercano y celebra los pequeños logros diarios en casa.')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex items-center gap-1.5">
-                                <span id="art-ai-bulb" class="w-6 h-6 shrink-0 flex items-center justify-center"></span>
-                                <span class="text-[11px] font-extrabold text-kf-purpleDark leading-tight">Consejos para<br>la crianza</span>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <div class="lg:col-span-5 space-y-3">
+                            <div class="flex items-center gap-3 bg-kf-blueSoft border-2 border-sky-200 rounded-3xl p-3">
+                                <div id="art-ai-robot" class="w-24 h-24 rounded-2xl overflow-hidden bg-white flex items-center justify-center shrink-0"></div>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-extrabold text-kf-purpleDark leading-snug">
+                                        ¡Hola! Soy <span class="text-kf-purple">Kawsay</span>, tu asistente virtual. ¿Cómo puedo ayudarte hoy? <i class="fa-solid fa-heart text-kf-pink"></i>
+                                    </p>
+                                </div>
                             </div>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-kf-purpleDark"></i>
-                        </button>
 
-                        <button type="button" onclick="openAiChatWithTopic('Manejo de conflictos', 'Respiren juntos antes de hablar, escuchen cada postura sin interrumpir y busquen un acuerdo justo.')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex items-center gap-1.5">
-                                <span id="art-ai-heart" class="w-6 h-6 shrink-0 flex items-center justify-center"></span>
-                                <span class="text-[11px] font-extrabold text-kf-purpleDark leading-tight">Manejo de<br>conflictos</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-kf-purpleDark"></i>
-                        </button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="openAiChatWithTopic('Consejos para la crianza', 'Establece rutinas previsibles, usa un tono cercano y celebra los pequeños logros diarios en casa.')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2.5 flex items-center gap-2 text-left cursor-pointer">
+                                    <span id="art-ai-bulb" class="w-7 h-7 shrink-0 flex items-center justify-center"></span>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark leading-tight">Consejos para la crianza</span>
+                                </button>
 
-                        <button type="button" onclick="openAiChatWithTopic('Bienestar emocional', 'Valida lo que sienten tus hijos sin juzgar y practiquen respiraciones lentas en un espacio seguro.')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex items-center gap-1.5">
-                                <span id="art-ai-brain" class="w-6 h-6 shrink-0 flex items-center justify-center"></span>
-                                <span class="text-[11px] font-extrabold text-kf-purpleDark leading-tight">Bienestar<br>emocional</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-kf-purpleDark"></i>
-                        </button>
+                                <button type="button" onclick="openAiChatWithTopic('Manejo de conflictos', 'Respiren juntos antes de hablar, escuchen cada postura sin interrumpir y busquen un acuerdo justo.')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2.5 flex items-center gap-2 text-left cursor-pointer">
+                                    <span id="art-ai-heart" class="w-7 h-7 shrink-0 flex items-center justify-center"></span>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark leading-tight">Manejo de conflictos</span>
+                                </button>
 
-                        <button type="button" onclick="navigateTo('screen-media')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2 flex items-center justify-between text-left cursor-pointer">
-                            <div class="flex items-center gap-1.5">
-                                <span id="art-ai-video" class="w-6 h-6 shrink-0 flex items-center justify-center"></span>
-                                <span class="text-[11px] font-extrabold text-kf-purpleDark leading-tight">Recomendaciones<br>de videos</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-kf-purpleDark"></i>
-                        </button>
-                    </div>
+                                <button type="button" onclick="openAiChatWithTopic('Bienestar emocional', 'Valida lo que sienten tus hijos sin juzgar y practiquen respiraciones lentas en un espacio seguro.')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2.5 flex items-center gap-2 text-left cursor-pointer">
+                                    <span id="art-ai-brain" class="w-7 h-7 shrink-0 flex items-center justify-center"></span>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark leading-tight">Bienestar emocional</span>
+                                </button>
 
-                    <div class="mx-auto bg-kf-purpleSoft border border-purple-200 rounded-full px-3.5 py-0.5 text-[11px] font-extrabold text-kf-purpleDark">
-                        También puedes:
-                    </div>
+                                <button type="button" onclick="navigateTo('screen-media')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2.5 flex items-center gap-2 text-left cursor-pointer">
+                                    <span id="art-ai-video" class="w-7 h-7 shrink-0 flex items-center justify-center"></span>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark leading-tight">Recomendaciones de videos</span>
+                                </button>
 
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="focusAiQuestionInput()" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2 flex items-center gap-1.5 text-left cursor-pointer">
-                            <span id="art-ai-bubble" class="w-6 h-6 shrink-0 flex items-center justify-center"></span>
-                            <span class="text-[11px] font-extrabold text-kf-purpleDark leading-tight">Hacerme<br>una pregunta</span>
-                        </button>
+                                <button type="button" onclick="focusAiQuestionInput()" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2.5 flex items-center gap-2 text-left cursor-pointer">
+                                    <span id="art-ai-bubble" class="w-7 h-7 shrink-0 flex items-center justify-center"></span>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark leading-tight">Hacerme una pregunta</span>
+                                </button>
 
-                        <button type="button" onclick="navigateTo('screen-learn')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2 flex items-center gap-1.5 text-left cursor-pointer">
-                            <span id="art-ai-checklist" class="w-6 h-6 shrink-0 flex items-center justify-center"></span>
-                            <span class="text-[11px] font-extrabold text-kf-purpleDark leading-tight">Acceder a<br>recursos útiles</span>
-                        </button>
-                    </div>
-
-                    <div class="bg-white border-2 border-purple-200 rounded-2xl p-2 space-y-1.5">
-                        <div id="ai-chat-log" class="max-h-20 overflow-y-auto space-y-1 text-[11px]">
-                            <div class="bg-kf-purpleSoft/80 text-kf-purpleDark font-bold rounded-xl px-2.5 py-1.5">
-                                <strong>Kawsay:</strong> ¡Listo para ayudarte! Elige una tarjeta o escribe tu consulta aquí abajo.
+                                <button type="button" onclick="navigateTo('screen-learn')" class="tap-feedback bg-white border border-purple-200 rounded-2xl p-2.5 flex items-center gap-2 text-left cursor-pointer">
+                                    <span id="art-ai-checklist" class="w-7 h-7 shrink-0 flex items-center justify-center"></span>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark leading-tight">Acceder a recursos útiles</span>
+                                </button>
                             </div>
                         </div>
-                        <form onsubmit="handleAiSubmit(event)" class="flex gap-1.5">
-                            <input id="ai-question-input" type="text" placeholder="Escribe tu pregunta para Kawsay..." class="flex-1 bg-kf-cream border border-purple-200 rounded-full px-3 py-1 text-[11px] font-bold text-kf-purpleDark outline-none">
-                            <button type="submit" class="px-3 py-1 rounded-full bg-kf-purple text-white text-[11px] font-extrabold cursor-pointer">
-                                Enviar
-                            </button>
-                        </form>
+
+                        <div class="lg:col-span-7 bg-kf-cream border-2 border-purple-200 rounded-3xl p-4 flex flex-col justify-between space-y-3 min-h-[280px]">
+                            <div id="ai-chat-log" class="flex-1 max-h-56 overflow-y-auto space-y-2 text-xs sm:text-sm">
+                                <div class="bg-kf-purpleSoft/90 text-kf-purpleDark font-bold rounded-2xl px-3.5 py-2.5">
+                                    <strong>Kawsay:</strong> ¡Listo para ayudarte! Elige un tema rápido o escribe tu consulta aquí abajo.
+                                </div>
+                            </div>
+                            <form onsubmit="handleAiSubmit(event)" class="flex gap-2">
+                                <input id="ai-question-input" type="text" placeholder="Escribe tu pregunta para Kawsay..." class="flex-1 bg-white border-2 border-purple-200 rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-kf-purpleDark outline-none">
+                                <button type="submit" class="px-5 py-2 rounded-full bg-kf-purple text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                                    Enviar
+                                </button>
+                            </form>
+                        </div>
                     </div>
+                </div>
+            </section>
 
-                    <button type="button" onclick="navigateTo('screen-home')" class="btn-kf-purple tap-feedback w-full py-2.5 rounded-full text-white font-display text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>Volver al inicio</span>
-                    </button>
-                </section>
-
-                <!-- =============================================================
-                     SCREEN 9 — ORIENTACIÓN PSICOLÓGICA
-                     ============================================================= -->
-                <section id="screen-psych" class="screen-view space-y-1.5">
+            <!-- =============================================================
+                 9. ORIENTACIÓN PSICOLÓGICA
+                 ============================================================= -->
+            <section id="screen-psych" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-7 space-y-4">
                     <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
                         </button>
                         <div class="title-rays">
                             <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-lg font-bold text-kf-purpleDark leading-tight text-center">Orientación<br>Psicológica</h2>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Orientación Psicológica</h2>
                             <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
-                        <button type="button" onclick="showToast('Acompañamiento psicológico confidencial')" class="w-8 h-8 rounded-full bg-kf-pinkSoft text-kf-pink border border-pink-200 flex items-center justify-center cursor-pointer" aria-label="Corazón">
-                            <i class="fa-solid fa-heart text-xs"></i>
+                        <button type="button" onclick="showToast('Acompañamiento psicológico confidencial')" class="w-9 h-9 rounded-full bg-kf-pinkSoft text-kf-pink flex items-center justify-center cursor-pointer" aria-label="Corazón">
+                            <i class="fa-solid fa-heart text-sm"></i>
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-12 gap-2 items-center">
-                        <div id="art-psych-doctor" class="col-span-5 h-24 rounded-2xl overflow-hidden flex items-center justify-center"></div>
-                        <div class="col-span-7 bg-kf-pinkSoft border-2 border-pink-200 rounded-3xl p-2 text-center">
-                            <p class="text-[11px] font-extrabold text-kf-purpleDark leading-snug">
-                                Recibe apoyo<br>profesional<br>desde donde estés
-                            </p>
-                            <i class="fa-solid fa-heart text-kf-pink text-xs mt-0.5"></i>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                        <div class="lg:col-span-5 space-y-3">
+                            <div id="art-psych-doctor" class="w-full h-44 rounded-3xl overflow-hidden border border-pink-100 flex items-center justify-center bg-kf-pinkSoft"></div>
+                            <div class="bg-kf-pinkSoft border-2 border-pink-200 rounded-2xl p-3 text-center">
+                                <p class="text-xs sm:text-sm font-extrabold text-kf-purpleDark">
+                                    Recibe apoyo profesional desde donde estés <i class="fa-solid fa-heart text-kf-pink"></i>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-3.5">
+                            <button type="button" onclick="openBookingModal()" class="btn-kf-purple tap-feedback w-full py-3 px-5 rounded-full text-white font-display text-base font-semibold flex items-center justify-between cursor-pointer">
+                                <span>Buscar un profesional</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+
+                            <p class="font-display text-base font-bold text-kf-purpleDark">¿Cómo funciona?</p>
+
+                            <div class="grid grid-cols-3 gap-2.5 text-center">
+                                <button type="button" onclick="openBookingModal()" class="tap-feedback bg-kf-blueSoft border border-sky-200 rounded-2xl p-3 flex flex-col items-center cursor-pointer">
+                                    <i class="fa-regular fa-calendar-check text-kf-purple text-xl mb-1.5"></i>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark">Solicita una cita</span>
+                                </button>
+                                <button type="button" onclick="openBookingModal()" class="tap-feedback bg-kf-purpleSoft border border-purple-200 rounded-2xl p-3 flex flex-col items-center cursor-pointer">
+                                    <i class="fa-solid fa-video text-kf-purple text-xl mb-1.5"></i>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark">Atención remota</span>
+                                </button>
+                                <button type="button" onclick="openBookingModal()" class="tap-feedback bg-kf-greenSoft border border-green-200 rounded-2xl p-3 flex flex-col items-center cursor-pointer">
+                                    <i class="fa-solid fa-circle-check text-kf-green text-xl mb-1.5"></i>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark">Recibe apoyo</span>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <button type="button" onclick="navigateTo('screen-wellbeing')" class="tap-feedback bg-kf-limeSoft border border-lime-200 rounded-2xl p-3 flex items-center gap-2.5 text-left cursor-pointer">
+                                    <i class="fa-solid fa-heart text-kf-pink text-base shrink-0"></i>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark">Acceder a recursos de bienestar</span>
+                                </button>
+                                <button type="button" onclick="navigateTo('screen-community')" class="tap-feedback bg-kf-blueSoft border border-sky-200 rounded-2xl p-3 flex items-center gap-2.5 text-left cursor-pointer">
+                                    <i class="fa-solid fa-users text-kf-purple text-base shrink-0"></i>
+                                    <span class="text-xs font-extrabold text-kf-purpleDark">Participar en comunidad de apoyo</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
+                </div>
+            </section>
 
-                    <button type="button" onclick="openBookingModal()" class="btn-kf-purple tap-feedback w-full py-2.5 px-4 rounded-full text-white font-display text-sm font-semibold flex items-center justify-between cursor-pointer">
-                        <span class="w-4"></span>
-                        <span>Buscar un profesional</span>
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-
-                    <p class="text-center font-display text-sm font-bold text-kf-purpleDark">¿Cómo funciona?</p>
-
-                    <div class="grid grid-cols-3 gap-1.5 text-center">
-                        <button type="button" onclick="openBookingModal()" class="tap-feedback bg-kf-blueSoft border border-sky-200 rounded-2xl p-2 flex flex-col items-center cursor-pointer">
-                            <i class="fa-regular fa-calendar-check text-kf-purple text-base mb-1"></i>
-                            <span class="text-[10px] font-extrabold text-kf-purpleDark leading-tight">Solicita<br>una cita</span>
-                        </button>
-                        <button type="button" onclick="openBookingModal()" class="tap-feedback bg-kf-purpleSoft border border-purple-200 rounded-2xl p-2 flex flex-col items-center cursor-pointer">
-                            <i class="fa-solid fa-video text-kf-purple text-base mb-1"></i>
-                            <span class="text-[10px] font-extrabold text-kf-purpleDark leading-tight">Atención<br>remota</span>
-                        </button>
-                        <button type="button" onclick="openBookingModal()" class="tap-feedback bg-kf-greenSoft border border-green-200 rounded-2xl p-2 flex flex-col items-center cursor-pointer">
-                            <i class="fa-solid fa-circle-check text-kf-green text-base mb-1"></i>
-                            <span class="text-[10px] font-extrabold text-kf-purpleDark leading-tight">Recibe<br>apoyo</span>
-                        </button>
-                    </div>
-
-                    <p class="text-center font-display text-xs font-bold text-kf-purpleDark">También puedes:</p>
-
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="navigateTo('screen-wellbeing')" class="tap-feedback bg-kf-limeSoft border border-lime-200 rounded-2xl p-2 flex items-center gap-1.5 text-left cursor-pointer">
-                            <i class="fa-solid fa-heart text-kf-pink text-sm shrink-0"></i>
-                            <span class="text-[10px] font-extrabold text-kf-purpleDark leading-tight">Acceder a recursos<br>de bienestar</span>
-                        </button>
-                        <button type="button" onclick="navigateTo('screen-community')" class="tap-feedback bg-kf-blueSoft border border-sky-200 rounded-2xl p-2 flex items-center gap-1.5 text-left cursor-pointer">
-                            <i class="fa-solid fa-users text-kf-purple text-sm shrink-0"></i>
-                            <span class="text-[10px] font-extrabold text-kf-purpleDark leading-tight">Participar en<br>comunidad de apoyo</span>
-                        </button>
-                    </div>
-
-                    <button type="button" onclick="navigateTo('screen-home')" class="btn-kf-purple tap-feedback w-full py-2.5 rounded-full text-white font-display text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>Volver al inicio</span>
-                    </button>
-                </section>
-
-                <!-- =============================================================
-                     SCREEN 10 — BIENESTAR FAMILIAR
-                     ============================================================= -->
-                <section id="screen-wellbeing" class="screen-view space-y-2.5">
+            <!-- =============================================================
+                 10. BIENESTAR FAMILIAR
+                 ============================================================= -->
+            <section id="screen-wellbeing" class="screen-view">
+                <div class="bg-white/85 backdrop-blur border-2 border-purple-200 rounded-[32px] p-5 md:p-7 space-y-4">
                     <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Volver">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
                         </button>
                         <div class="title-rays">
                             <div class="rays-col rays-left"><span></span><span></span><span></span></div>
-                            <h2 class="font-display text-lg font-bold text-kf-purpleDark leading-tight text-center">Bienestar<br>Familiar</h2>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kf-purpleDark">Bienestar Familiar</h2>
                             <div class="rays-col rays-right"><span></span><span></span><span></span></div>
                         </div>
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Inicio">
-                            <i class="fa-solid fa-house text-xs"></i>
+                        <button type="button" onclick="navigateTo('screen-home')" class="w-9 h-9 rounded-full bg-kf-purpleSoft text-kf-purpleDark flex items-center justify-center cursor-pointer" aria-label="Inicio">
+                            <i class="fa-solid fa-house text-sm"></i>
                         </button>
                     </div>
 
-                    <div class="bg-kf-limeSoft border-2 border-lime-200 rounded-3xl p-3 space-y-2">
-                        <p class="font-display text-sm font-bold text-kf-purpleDark">Termómetro emocional de hoy</p>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <button type="button" onclick="showToast('¡Qué alegría! Celebren un momento juntos hoy')" class="bg-white border border-lime-200 rounded-2xl p-2 text-xs font-extrabold text-kf-purpleDark cursor-pointer">
-                                <i class="fa-solid fa-face-laugh-beam text-kf-green text-lg block mb-1"></i>
-                                Alegría
-                            </button>
-                            <button type="button" onclick="showToast('Tómense 3 minutos para respirar con calma')" class="bg-white border border-lime-200 rounded-2xl p-2 text-xs font-extrabold text-kf-purpleDark cursor-pointer">
-                                <i class="fa-solid fa-spa text-sky-500 text-lg block mb-1"></i>
-                                Calma
-                            </button>
-                            <button type="button" onclick="openBookingModal()" class="bg-white border border-lime-200 rounded-2xl p-2 text-xs font-extrabold text-kf-purpleDark cursor-pointer">
-                                <i class="fa-solid fa-hand-holding-heart text-kf-pink text-lg block mb-1"></i>
-                                Apoyo
-                            </button>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-kf-limeSoft border-2 border-lime-200 rounded-3xl p-4 space-y-3">
+                            <p class="font-display text-base font-bold text-kf-purpleDark">Termómetro emocional de hoy</p>
+                            <div class="grid grid-cols-3 gap-2.5 text-center">
+                                <button type="button" onclick="showToast('¡Qué alegría! Celebren un momento juntos hoy')" class="bg-white border border-lime-200 rounded-2xl p-3 text-xs font-extrabold text-kf-purpleDark cursor-pointer">
+                                    <i class="fa-solid fa-face-laugh-beam text-kf-green text-xl block mb-1"></i>
+                                    Alegría
+                                </button>
+                                <button type="button" onclick="showToast('Tómense 3 minutos para respirar con calma')" class="bg-white border border-lime-200 rounded-2xl p-3 text-xs font-extrabold text-kf-purpleDark cursor-pointer">
+                                    <i class="fa-solid fa-spa text-sky-500 text-xl block mb-1"></i>
+                                    Calma
+                                </button>
+                                <button type="button" onclick="openBookingModal()" class="bg-white border border-lime-200 rounded-2xl p-3 text-xs font-extrabold text-kf-purpleDark cursor-pointer">
+                                    <i class="fa-solid fa-hand-holding-heart text-kf-pink text-xl block mb-1"></i>
+                                    Apoyo
+                                </button>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="bg-white border-2 border-purple-200 rounded-3xl p-3 space-y-2 text-xs">
-                        <p class="font-display text-sm font-bold text-kf-purpleDark">Planes de acompañamiento</p>
-                        <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                            <span class="font-bold text-slate-700">Plan Gratuito (Guías + Descargas básicas)</span>
-                            <span class="font-extrabold text-kf-green">S/ 0.00</span>
-                        </div>
-                        <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                            <span class="font-bold text-slate-700">Plan Familiar (Asistente IA ilimitado)</span>
-                            <span class="font-extrabold text-kf-purple">S/ 9.90/mes</span>
-                        </div>
-                        <div class="flex items-center justify-between py-1">
-                            <span class="font-bold text-slate-700">Sesión Psicológica (40 min · ES/QU)</span>
-                            <span class="font-extrabold text-kf-purpleDark">S/ 55.00</span>
-                        </div>
-                    </div>
-
-                    <button type="button" onclick="navigateTo('screen-home')" class="btn-kf-purple tap-feedback w-full py-2.5 rounded-full text-white font-display text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>Volver al inicio</span>
-                    </button>
-                </section>
-
-                <!-- =============================================================
-                     SECONDARY BOTTOM-NAV SCREENS (FAVORITOS, ACTIVIDADES, PERFIL)
-                     ============================================================= -->
-                <section id="screen-favorites" class="screen-view space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
-                        </button>
-                        <h2 class="font-display text-xl font-bold text-kf-purpleDark">Favoritos</h2>
-                        <div class="w-8"></div>
-                    </div>
-                    <div id="favorites-list" class="space-y-2"></div>
-                </section>
-
-                <section id="screen-activities" class="screen-view space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="navigateTo('screen-home')" class="w-8 h-8 rounded-full bg-white/80 text-kf-purpleDark border border-purple-200 flex items-center justify-center cursor-pointer" aria-label="Volver">
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
-                        </button>
-                        <h2 class="font-display text-xl font-bold text-kf-purpleDark">Actividades</h2>
-                        <div class="w-8"></div>
-                    </div>
-                    <div class="bg-white border-2 border-purple-200 rounded-3xl p-3 space-y-2 text-xs">
-                        <p class="font-display text-sm font-bold text-kf-purpleDark">Reto
+                        <div class="bg-kf-cream border-2 border-purple-200 rounded-3xl p-4 space-y-2.5 text-xs sm:text-sm">
+                            <p class="font-display text-base font-bold text-kf-purpleDark">Planes de acompañamiento</p>
+                            <div class="flex items-center justify-between py-1.5 
